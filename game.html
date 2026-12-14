@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>越存越有小遊戲｜祈祈</title>
+<meta name="claude:search" content="越存越有：大人小孩都能玩的存錢接金幣小遊戲。左右移動小豬撲滿接住金幣和鈔票，躲開衝動購物袋和卡債炸彈，撿到預備金盾牌可以擋一次，每隔幾秒會發配息讓存款長大。黑底金色的手機街機遊戲，結束後會算出長期存下來的金額。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--rose:#E0907C;--blue:#8EB4D6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none}
+button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;padding:12px 14px 28px}
+header{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:2px 2px 10px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.screen{display:none}.screen.on{display:block}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;background:var(--gold);color:var(--bg);font-size:20px;font-weight:900;letter-spacing:2px}
+.ghost{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.fine{font-size:12px;color:var(--mut);text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html" style="color:var(--ink)">← 回祈祈首頁</a><b>@chi.131419</b></header>
+
+<style>
+.hero{text-align:center;padding-top:14px}
+.hero h1{margin:0;font-size:46px;font-weight:900;line-height:1.1;color:var(--gold)}
+.hero p{margin:6px 0 0;color:var(--mut)}
+.pig{display:block;margin:10px auto 4px;width:150px;height:150px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.legend div{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.legend canvas{flex:none;width:40px;height:40px}
+.legend b{display:block;font-size:15px}.legend span{display:block;font-size:13px;color:var(--mut)}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.modes button{min-height:48px;border-radius:14px;border:2px solid var(--line);font-weight:700;color:var(--mut)}
+.modes button.sel{border-color:var(--gold);color:var(--gold)}
+.howto{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 12px}
+</style>
+<section class="screen on" id="s-start">
+  <div class="hero">
+    <h1>越存越有</h1>
+    <p>接住金幣，躲開陷阱，看你 45 秒能存多少</p>
+    <canvas class="pig" id="pigPreview" width="300" height="300" aria-hidden="true"></canvas>
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="howto">手指左右拖曳（電腦用方向鍵）移動小豬撲滿</p>
+  <div class="modes" role="group" aria-label="選擇模式">
+    <button id="md-kid" class="sel">小朋友模式</button>
+    <button id="md-adult">大人模式</button>
+  </div>
+  <button class="btn" id="startBtn">開始存錢</button>
+  <p class="fine">遊戲為理財觀念練習，數字為遊戲設定，非投資建議</p>
+</section>
+
+<style>
+.hudbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 8px}
+.hudbar div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.hudbar small{display:block;font-size:12px;color:var(--mut)}
+.hudbar b{font-size:20px;font-variant-numeric:tabular-nums}
+#money{color:var(--gold)}
+.field{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);touch-action:none}
+#cv{display:block;width:100%;height:min(64vh,560px);background:linear-gradient(#1b1917,#121110)}
+.toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:var(--gold);color:var(--bg);font-weight:900;font-size:22px;padding:10px 20px;border-radius:30px;white-space:nowrap;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+</style>
+<section class="screen" id="s-play">
+  <div class="hudbar">
+    <div><small>存款</small><b id="money">0</b></div>
+    <div><small>剩下時間</small><b id="time">45</b></div>
+    <div><small>預備金盾牌</small><b id="shield">無</b></div>
+  </div>
+  <div class="field"><canvas id="cv"></canvas><div class="toast" id="toast"></div></div>
+</section>
+
+<style>
+.res{text-align:center;padding-top:10px}
+.res .lv{display:inline-block;padding:4px 16px;border-radius:20px;background:var(--gold);color:var(--bg);font-weight:900;font-size:14px}
+.res h2{margin:8px 0 0;font-size:20px;color:var(--mut);font-weight:700}
+.res .sum{font-size:54px;font-weight:900;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.grid small{display:block;color:var(--mut);font-size:13px}.grid b{font-size:20px;font-variant-numeric:tabular-nums}
+.magic{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;text-align:center}
+.magic p{margin:0;color:var(--mut);font-size:14px}
+.magic b{display:block;font-size:34px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.3}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:10px}
+.lesson h3{margin:0 0 4px;font-size:17px;color:var(--gold)}
+.lesson ul{margin:0;padding-left:20px}.lesson li{margin:3px 0;font-size:15px}
+.cta{margin-top:12px;background:var(--gold);color:var(--bg);border-radius:18px;padding:16px;text-align:center}
+.cta h3{margin:0;font-size:20px}.cta p{margin:2px 0 10px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .ig{background:var(--bg);color:var(--gold)}.cta .ln{border:2px solid var(--bg);color:var(--bg)}
+</style>
+<section class="screen res" id="s-end">
+  <span class="lv" id="lv"></span>
+  <h2>45 秒你存到了</h2>
+  <div class="sum" id="sum">0</div>
+  <div class="grid" id="grid"></div>
+  <div class="magic"><p>如果每個月都存下這個數字<br>年化 9.6% 放 10 年，會變成</p><b id="fv">0</b><p>這就是時間＋複利的魔法</p></div>
+  <div class="lesson"><h3>這局學到的事</h3><ul id="lesson"></ul></div>
+  <div class="cta">
+    <h3>想在真實生活越存越有？</h3>
+    <p>追蹤我，每天一則看得懂的理財觀念</p>
+    <a class="ig" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+    <a class="ln" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加 LINE 和祈祈聊聊</a>
+  </div>
+  <div style="display:grid;gap:10px;margin-top:12px"><button class="btn" id="again">再玩一次</button><button class="btn ghost" id="home">換模式</button></div>
+  <p class="fine">遊戲為理財觀念練習，數字為遊戲設定，非投資建議</p>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const GOLD='#C8A46A',ROSE='#E0907C',BLUE='#8EB4D6',INK='#F3EEE4',BG='#141312';
+const TYPES={
+ coin:{v:100,r:18,label:'金幣',desc:'+100 存款'},
+ bill:{v:1000,r:22,label:'鈔票',desc:'+1,000 存款'},
+ bag:{v:-500,r:22,label:'衝動購物',desc:'-500 亂花錢'},
+ bomb:{v:-2000,r:22,label:'卡債炸彈',desc:'-2,000 循環利息'},
+ shield:{v:0,r:20,label:'預備金盾牌',desc:'擋下一次陷阱'}};
+const MODE={kid:{speed:150,spawn:0.62,mult:0.6},adult:{speed:200,spawn:0.48,mult:1}};
+let mode='kid';
+
+function drawItem(c,t,x,y,r){
+ c.save();c.translate(x,y);
+ if(t==='coin'){c.fillStyle=GOLD;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle='#8A6A3E';c.lineWidth=r*.16;c.beginPath();c.arc(0,0,r*.72,0,7);c.stroke();c.fillStyle='#5a4320';c.font=`900 ${r*1.1}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,r*.06)}
+ else if(t==='bill'){c.rotate(-.15);c.fillStyle='#7FA36B';c.fillRect(-r*1.3,-r*.75,r*2.6,r*1.5);c.strokeStyle='#3f5a33';c.lineWidth=3;c.strokeRect(-r*1.1,-r*.55,r*2.2,r*1.1);c.fillStyle='#e8f0dc';c.beginPath();c.arc(0,0,r*.42,0,7);c.fill();c.fillStyle='#3f5a33';c.font=`900 ${r*.6}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,1)}
+ else if(t==='bag'){c.fillStyle=ROSE;c.beginPath();c.roundRect(-r*.9,-r*.5,r*1.8,r*1.4,r*.25);c.fill();c.strokeStyle=ROSE;c.lineWidth=r*.18;c.beginPath();c.arc(0,-r*.5,r*.45,Math.PI,0);c.stroke();c.fillStyle=BG;c.font=`900 ${r*.62}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('買',0,r*.2)}
+ else if(t==='bomb'){c.fillStyle='#2b2a2a';c.strokeStyle=ROSE;c.lineWidth=3;c.beginPath();c.arc(0,r*.1,r*.9,0,7);c.fill();c.stroke();c.strokeStyle='#bba';c.lineWidth=3;c.beginPath();c.moveTo(r*.4,-r*.6);c.quadraticCurveTo(r*.8,-r*1.2,r*1.1,-r*1);c.stroke();c.fillStyle='#ffcf6b';c.beginPath();c.arc(r*1.1,-r*1,r*.22,0,7);c.fill();c.fillStyle=ROSE;c.font=`900 ${r*.55}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('債',0,r*.12)}
+ else if(t==='shield'){c.fillStyle=BLUE;c.beginPath();c.moveTo(0,-r);c.lineTo(r*.9,-r*.6);c.lineTo(r*.75,r*.4);c.lineTo(0,r);c.lineTo(-r*.75,r*.4);c.lineTo(-r*.9,-r*.6);c.closePath();c.fill();c.fillStyle=BG;c.font=`900 ${r*.62}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('備',0,0)}
+ c.restore();
+}
+function drawPig(c,x,y,w,shield,bounce){
+ const h=w*.72;c.save();c.translate(x,y-bounce);
+ if(shield){c.strokeStyle=BLUE;c.lineWidth=4;c.globalAlpha=.7;c.beginPath();c.ellipse(0,-h*.1,w*.68,h*.78,0,0,7);c.stroke();c.globalAlpha=1}
+ c.fillStyle='#E9B8A6';
+ c.fillRect(-w*.3,h*.25,w*.13,h*.22);c.fillRect(w*.17,h*.25,w*.13,h*.22);
+ c.beginPath();c.ellipse(0,0,w*.5,h*.42,0,0,7);c.fill();
+ c.beginPath();c.moveTo(-w*.28,-h*.3);c.lineTo(-w*.18,-h*.55);c.lineTo(-w*.06,-h*.36);c.fill();
+ c.fillStyle='#D99C88';c.beginPath();c.ellipse(w*.44,h*.02,w*.11,h*.13,0,0,7);c.fill();
+ c.fillStyle='#8a5a4a';c.beginPath();c.arc(w*.41,0,w*.02,0,7);c.arc(w*.47,0,w*.02,0,7);c.fill();
+ c.fillStyle=BG;c.beginPath();c.arc(w*.24,-h*.12,w*.035,0,7);c.fill();
+ c.fillStyle=GOLD;c.fillRect(-w*.14,-h*.43,w*.28,h*.07);
+ c.restore();
+}
+// start screen visuals
+{const c=$('pigPreview').getContext('2d');drawPig(c,150,175,220,false,0);drawItem(c,'coin',150,55,26);drawItem(c,'coin',95,85,16);drawItem(c,'coin',210,80,18)}
+$('legend').innerHTML=Object.entries(TYPES).filter(([k])=>k!=='bill').map(([k,t])=>`<div><canvas width="80" height="80" data-k="${k}"></canvas><span><b>${t.label}</b><span>${t.desc}</span></span></div>`).join('');
+document.querySelectorAll('#legend canvas').forEach(cv=>drawItem(cv.getContext('2d'),cv.dataset.k,40,42,26));
+$('md-kid').onclick=()=>{mode='kid';$('md-kid').classList.add('sel');$('md-adult').classList.remove('sel')};
+$('md-adult').onclick=()=>{mode='adult';$('md-adult').classList.add('sel');$('md-kid').classList.remove('sel')};
+
+// game
+const cv=$('cv'),ctx=cv.getContext('2d');
+let W,H,G,raf,last;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+const ro=new ResizeObserver(()=>{if(G)size()});ro.observe(cv);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1100)}
+
+function start(){
+ show('s-play');size();
+ const m=MODE[mode];
+ G={m,t:45,money:0,items:[],pops:[],x:W/2,tx:W/2,shield:false,spawnT:0,divT:0,stats:{coin:0,bill:0,bag:0,bomb:0,blocked:0,div:0,lostBag:0,lostBomb:0},bounce:0,run:true};
+ hud();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function spawn(){
+ const p=Math.random(),el=45-G.t;
+ let t=p<.52?'coin':p<.62?'bill':p<.82?'bag':p<.93?'bomb':'shield';
+ if(G.m.mult<1&&t==='bomb'&&Math.random()<.4)t='coin';
+ const r=TYPES[t].r;
+ G.items.push({t,x:r+Math.random()*(W-r*2),y:-r,vy:G.m.speed*(1+el/45*.8)*(0.85+Math.random()*.3),r,a:0});
+}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!G.run)return;
+ G.t-=dt;G.spawnT-=dt;G.divT+=dt;
+ if(G.spawnT<=0){spawn();G.spawnT=G.m.spawn*(1-(45-G.t)/45*.35)}
+ if(G.divT>=10&&G.money>0){G.divT=0;const d=Math.round(G.money*.05);G.money+=d;G.stats.div+=d;toast(`配息時間！存款 +${fmt(d)}`);G.pops.push({x:W/2,y:H*.45,txt:`+${fmt(d)} 配息`,c:GOLD,l:1.2})}
+ else if(G.divT>=10)G.divT=0;
+ G.x+=(G.tx-G.x)*Math.min(1,dt*14);
+ const pw=Math.min(110,W*.24),py=H-pw*.45;
+ G.bounce=Math.max(0,G.bounce-dt*60);
+ for(const it of G.items){
+  it.y+=it.vy*dt;it.a+=dt;
+  if(it.y>py-pw*.35&&it.y<py+pw*.2&&Math.abs(it.x-G.x)<pw*.55+it.r*.4&&!it.hit){it.hit=true;catchItem(it)}
+ }
+ G.items=G.items.filter(it=>!it.hit&&it.y<H+40);
+ draw(pw,py);
+ hud();
+ if(G.t<=0){G.run=false;setTimeout(end,350);return}
+ raf=requestAnimationFrame(loop);
+}
+function catchItem(it){
+ const T=TYPES[it.t],mult=it.t==='bag'||it.t==='bomb'?G.m.mult:1;
+ if(it.t==='shield'){G.shield=true;G.pops.push({x:it.x,y:it.y,txt:'預備金就位',c:BLUE,l:.9});return}
+ if((it.t==='bag'||it.t==='bomb')&&G.shield){G.shield=false;G.stats.blocked++;G.pops.push({x:it.x,y:it.y,txt:'預備金擋下來了',c:BLUE,l:1});toast('預備金保護了你！');return}
+ const v=Math.round(T.v*mult);
+ if(v<0){const loss=Math.min(G.money,-v);G.money-=loss;if(it.t==='bag')G.stats.lostBag+=loss;else G.stats.lostBomb+=loss;navigator.vibrate&&navigator.vibrate(60)}
+ else{G.money+=v;G.bounce=8}
+ G.stats[it.t]++;
+ G.pops.push({x:it.x,y:it.y,txt:(v>0?'+':'')+fmt(v),c:v>0?GOLD:ROSE,l:.8});
+ if(it.t==='bomb')toast('卡債炸彈！循環利息好貴');
+}
+function draw(pw,py){
+ ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='rgba(200,164,106,.07)';ctx.lineWidth=1;
+ for(let y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ for(const it of G.items){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(Math.sin(it.a*3)*.12);drawItem(ctx,it.t,0,0,it.r);ctx.restore()}
+ drawPig(ctx,G.x,py,pw,G.shield,G.bounce);
+ for(const p of G.pops){p.y-=40*0.016;p.l-=0.016;ctx.globalAlpha=Math.max(0,Math.min(1,p.l*1.6));ctx.fillStyle=p.c;ctx.font='900 20px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillText(p.txt,p.x,p.y);ctx.globalAlpha=1}
+ G.pops=G.pops.filter(p=>p.l>0);
+}
+function hud(){$('money').textContent=fmt(G.money);$('time').textContent=Math.max(0,Math.ceil(G.t));$('shield').textContent=G.shield?'有':'無';$('shield').style.color=G.shield?BLUE:''}
+
+function setX(clientX){const r=cv.getBoundingClientRect();G.tx=Math.max(30,Math.min(W-30,clientX-r.left))}
+cv.addEventListener('pointerdown',e=>{if(!G)return;cv.setPointerCapture(e.pointerId);setX(e.clientX)});
+cv.addEventListener('pointermove',e=>{if(G&&(e.buttons||e.pointerType!=='mouse'))setX(e.clientX)});
+cv.addEventListener('mousemove',e=>{if(G)setX(e.clientX)});
+window.addEventListener('keydown',e=>{if(!G||!G.run)return;if(e.key==='ArrowLeft'){G.tx=Math.max(30,G.tx-60);e.preventDefault()}if(e.key==='ArrowRight'){G.tx=Math.min(W-30,G.tx+60);e.preventDefault()}});
+
+function end(){
+ show('s-end');const s=G.stats,m=G.money;
+ const lvls=[[0,'存錢小新手'],[3000,'存錢練習生'],[8000,'存錢高手'],[15000,'越存越有大師']];
+ $('lv').textContent=lvls.filter(l=>m>=l[0]).pop()[1];
+ $('sum').textContent=fmt(m)+' 元';
+ $('grid').innerHTML=[['接到金幣、鈔票',`${s.coin+s.bill} 個`],['領到配息','+'+fmt(s.div)],['被衝動購物吃掉','-'+fmt(s.lostBag)],['被卡債炸掉','-'+fmt(s.lostBomb)]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+ const r=0.096/12,fv=m*((Math.pow(1+r,120)-1)/r);
+ $('fv').textContent=fmt(fv)+' 元';
+ const L=[];
+ if(s.lostBag>0)L.push('購物袋看起來很可愛，但每次都偷走你的存款，<b>先存再花</b>就不怕。');
+ if(s.lostBomb>0)L.push('卡債炸彈最傷，真實生活的循環利息最高 15%，<b>卡費全額繳清</b>最安全。');
+ if(s.blocked>0)L.push(`預備金盾牌幫你擋下 ${s.blocked} 次，這就是<b>緊急預備金</b>的功用。`);
+ else L.push('記得撿藍色盾牌，生活裡的<b>緊急預備金</b>也是一樣，先存好才擋得住意外。');
+ if(s.div>0)L.push(`存款越多，配息就越多，你這局多領了 ${fmt(s.div)}，這就是<b>讓錢替你工作</b>。`);
+ L.push('和家人比比看，誰存得最多！');
+ $('lesson').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+}
+$('startBtn').onclick=start;$('again').onclick=start;$('home').onclick=()=>show('s-start');
+}
+</script>
+</body>
+</html>
