@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>財務體質檢測｜祈祈</title>
+<meta name="description" content="輸入 4 個數字，算出你的留存率、預備金月數、被動收入覆蓋率，一分鐘看懂自己的財務體質。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--good:#9CC59A;--mid:#E3C27A;--bad:#E0907C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 8px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+form{display:grid;gap:12px;margin-top:20px}
+label{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+label b{display:block;font-size:17px}
+label small{display:block;color:var(--mut);font-size:13px;margin-bottom:8px}
+.in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--gold)}
+input{flex:1;width:100%;background:none;border:0;outline:none;font-size:26px;font-weight:700;padding:4px 0;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--gold);color:var(--bg);font-size:19px;font-weight:900;letter-spacing:2px;cursor:pointer}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:10px 0 0}
+#res{display:none;margin-top:26px}
+#res.on{display:block}
+.score{text-align:center;padding:22px 16px;border:1px solid var(--gold);border-radius:18px;background:var(--card)}
+.score small{color:var(--mut)}
+.score .lv{font-size:32px;font-weight:900;color:var(--gold);margin:4px 0}
+.score p{margin:0;font-size:15px}
+.m{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.m .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.m h3{margin:0;font-size:18px}
+.m .v{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.m .f{font-size:13px;color:var(--mut)}
+.bar{height:10px;border-radius:6px;background:#2c2925;margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:20px;color:var(--bg)}
+.m p{margin:6px 0 0;font-size:15px}
+.cta{margin-top:18px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.more{display:block;text-align:center;margin-top:16px;color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">← 回祈祈首頁</a><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">FINANCIAL HEALTH CHECK</div>
+  <h1>你的財務體質<br><span>只看 3 個數字</span></h1>
+  <p>填 4 個數字，一分鐘算出你的留存率、預備金月數、被動收入覆蓋率</p>
+</section>
+<form id="f" novalidate>
+  <label><b>每月收入</b><small>薪水、店裡收入，扣稅後實際拿到的</small><div class="in"><input id="inc" inputmode="numeric" placeholder="例如 50000"><span>元</span></div></label>
+  <label><b>每月固定支出</b><small>生活費＋房租房貸＋分期＋保費，全部加起來</small><div class="in"><input id="exp" inputmode="numeric" placeholder="例如 38000"><span>元</span></div></label>
+  <label><b>隨時能動用的存款</b><small>活存、定存，不含要賣掉的股票或房子</small><div class="in"><input id="sav" inputmode="numeric" placeholder="例如 120000"><span>元</span></div></label>
+  <label><b>每月被動收入</b><small>配息、租金這種不用工作也會進來的錢，沒有就填 0</small><div class="in"><input id="pas" inputmode="numeric" placeholder="例如 0"><span>元</span></div></label>
+  <button class="btn" type="submit">算出我的財務體質</button>
+  <p class="note">所有數字只在你的手機裡計算，不會上傳或保存</p>
+</form>
+
+<section id="res" aria-live="polite">
+  <div class="score"><small>你的財務體質</small><div class="lv" id="lv"></div><p id="lvt"></p></div>
+  <div id="ms"></div>
+  <div class="cta">
+    <h3>想把 3 個數字都拉到綠燈？</h3>
+    <p>把你的結果截圖傳給我，我一對一幫你看下一步</p>
+    <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+    <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+  </div>
+  <a class="more" href="game.html">再玩一下「越存越有」小遊戲 →</a>
+  <p class="note">試算結果僅供理財觀念參考，不構成投資建議</p>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>{const n=Number(String($(id).value).replace(/[^\d.]/g,''));return Number.isFinite(n)?n:0};
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'');i.value=d?Number(d).toLocaleString('zh-TW'):''}));
+const C={good:'var(--good)',mid:'var(--mid)',bad:'var(--bad)'},L={good:'綠燈',mid:'黃燈',bad:'紅燈'};
+function grade(v,a,b){return v>=b?'good':v>=a?'mid':'bad'}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inc=val('inc'),exp=val('exp'),sav=val('sav'),pas=val('pas');
+  if(!inc||!exp){$('inc').focus();alertBox();return}
+  const keep=inc-exp, r1=keep/inc*100, r2=sav/exp, r3=pas/exp*100;
+  const g1=grade(r1,10,20),g2=grade(r2,3,6),g3=grade(r3,10,50);
+  const items=[
+   {t:'01 留存率',f:'每月留下的錢 ÷ 月收入',v:r1.toFixed(0)+'%',w:Math.max(0,Math.min(100,r1/30*100)),g:g1,
+    p:{good:`每月留下約 ${fmt(keep)} 元，很棒，下一步是讓這筆錢開始替你工作。`,mid:`每月留下約 ${fmt(keep)} 元，再往 2 成推一點，發薪日先存再花。`,bad:keep<0?`每月透支約 ${fmt(-keep)} 元，先盤點分期和訂閱，止血最重要。`:`每月只留下 ${fmt(keep)} 元，錢很容易被分期和小確幸吃掉。`}[g1]},
+   {t:'02 預備金月數',f:'存款 ÷ 每月固定支出',v:r2.toFixed(1)+' 個月',w:Math.min(100,r2/6*100),g:g2,
+    p:{good:'收入停了也撐得住半年，這就是底氣。',mid:`目前能撐 ${r2.toFixed(1)} 個月，目標是 6 個月，也就是 ${fmt(exp*6)} 元。`,bad:`收入一停，撐不到 3 個月。先把預備金存到 ${fmt(exp*3)} 元。`}[g2]},
+   {t:'03 被動收入覆蓋率',f:'每月被動收入 ÷ 每月固定支出',v:r3.toFixed(0)+'%',w:Math.min(100,r3),g:g3,
+    p:{good:'被動收入已經能付掉一大半開銷，你離財務自由越來越近。',mid:'已經有錢在替你工作了，繼續把這個比例往上推。',bad:'目前生活幾乎全靠工作收入，這是最該開始補的一塊。'}[g3]}];
+  $('ms').innerHTML=items.map(m=>`<div class="m"><div class="top"><div><h3>${m.t}</h3><div class="f">${m.f}</div></div><div class="v" style="color:${C[m.g]}">${m.v}</div></div><div class="bar"><i style="width:0;background:${C[m.g]}" data-w="${m.w}"></i></div><span class="tag" style="background:${C[m.g]}">${L[m.g]}</span><p>${m.p}</p></div>`).join('');
+  const s=[g1,g2,g3].reduce((a,g)=>a+(g==='good'?2:g==='mid'?1:0),0);
+  const lv=s>=6?['超有底氣','3 個數字都是綠燈，你的財務體質非常健康。']:s>=4?['體質健康','大方向是對的，補強黃燈的那一項就更穩了。']:s>=2?['普通體質','有在努力了，但遇到意外會有點吃緊。']:['需要調養','先別急著投資，從留下錢和預備金開始就好。'];
+  $('lv').textContent=lv[0];$('lvt').textContent=lv[1];
+  $('res').classList.add('on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%')));
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+});
+function fmt(n){return Math.round(n).toLocaleString('zh-TW')}
+function alertBox(){const n=document.querySelector('.note');n.textContent='請至少填「每月收入」和「每月固定支出」';n.style.color='var(--bad)'}
+</script>
+</body>
+</html>
