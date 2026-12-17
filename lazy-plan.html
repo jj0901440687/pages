@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>懶人存錢計畫產生器｜祈祈</title>
+<meta name="description" content="輸入月收入，自動算出發薪日每個帳戶該轉多少，設定一次，每月 0 分鐘的懶人存錢法。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--a1:#C8A46A;--a2:#9CC59A;--a3:#8EB4D6;--a4:#6E6A64}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 6px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.box b{display:block;font-size:17px}
+.box small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--gold)}
+input[type=text]{flex:1;width:100%;background:none;border:0;outline:none;font-size:26px;font-weight:700;padding:4px 0;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut)}
+.pct{display:flex;justify-content:space-between;align-items:baseline}
+.pct output{font-size:28px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0 0;height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+h2{font-size:20px;margin:28px 0 4px;text-align:center}
+h2+p{margin:0 0 6px;text-align:center;color:var(--mut);font-size:14px}
+.stack{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:14px 0 4px;background:#2c2925}
+.stack i{display:block;height:100%;transition:width .5s}
+.acc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.acc:first-of-type{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%}
+.acc b{font-size:17px}.acc small{grid-column:2/4;color:var(--mut);font-size:13px;margin-top:-4px}
+.acc .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.grid small{display:block;color:var(--mut);font-size:13px}
+.grid b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.goal{margin-top:12px;text-align:center;font-size:15px}
+.goal b{color:var(--gold)}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.todo label:first-child{border-top:0}
+.todo input{width:22px;height:22px;accent-color:var(--gold);flex:none;margin-top:2px}
+.todo span b{display:block}.todo span small{color:var(--mut);font-size:13px}
+.todo input:checked+span{opacity:.55;text-decoration:line-through}
+.cta{margin-top:20px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">← 回祈祈首頁</a><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">LAZY SAVING PLAN</div>
+  <h1>懶人存錢計畫<br><span>設定一次，每月 0 分鐘</span></h1>
+  <p>輸入月收入，幫你算好發薪日每個帳戶該轉多少</p>
+</section>
+
+<div class="box"><b>每月收入</b><small>扣稅後實際拿到的</small><div class="in"><input type="text" id="inc" inputmode="numeric" value="40,000" aria-label="每月收入"><span>元</span></div></div>
+<div class="box"><b>每月必要開銷</b><small>房租、吃飯、交通、保費，用來算預備金目標</small><div class="in"><input type="text" id="exp" inputmode="numeric" value="25,000" aria-label="每月必要開銷"><span>元</span></div></div>
+<div class="box"><div class="pct"><b>先存幾成？</b><output id="po">20%</output></div><small>建議從 2 成開始，習慣後再往上加</small><input type="range" id="pct" min="5" max="40" step="5" value="20" aria-label="存款比例"><div class="ticks"><span>5%</span><span>20%</span><span>40%</span></div></div>
+
+<h2>發薪日當天，自動轉帳這樣設</h2>
+<p>到網銀設定「預約轉帳」，每月固定一天自動轉出</p>
+<div class="box">
+  <div class="stack" id="stack"></div>
+  <div id="accs"></div>
+</div>
+
+<h2>不用想，錢就自己長大</h2>
+<p>只算存下來的本金，還沒算投資報酬</p>
+<div class="grid"><div><small>1 年後</small><b id="y1"></b></div><div><small>3 年後</small><b id="y3"></b></div><div><small>5 年後</small><b id="y5"></b></div></div>
+<p class="goal" id="goal"></p>
+
+<h2>今天就做的 4 件事</h2>
+<p>勾完就設定好了，之後每個月都不用再想</p>
+<div class="box todo" id="todo">
+  <label><input type="checkbox"><span><b>開 2 個數位帳戶</b><small>一個放預備金、一個放夢想基金，都不要綁金融卡</small></span></label>
+  <label><input type="checkbox"><span><b>設定發薪日預約轉帳</b><small>薪水入帳隔天，自動轉到上面的帳戶</small></span></label>
+  <label><input type="checkbox"><span><b>投資帳戶設定期定額</b><small>預備金存滿 6 個月再開始也可以</small></span></label>
+  <label><input type="checkbox"><span><b>加薪、年終先存一半</b><small>生活慢一點升級，存款就快一點長大</small></span></label>
+</div>
+
+<div class="cta">
+  <h3>不知道投資帳戶該放什麼？</h3>
+  <p>把你的計畫截圖傳給我，我一對一幫你看</p>
+  <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+  <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+</div>
+<p class="note">所有數字只在你的手機裡計算，不會上傳。試算僅供理財觀念參考，不構成投資建議</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const num=el=>Number(el.value.replace(/[^\d]/g,''))||0;
+const ACC=[['預備金帳戶','var(--a1)','不綁卡、不開快速轉帳，存到 6 個月開銷為止'],['夢想帳戶','var(--a2)','旅行、孩子學費、換車，有目標才存得久'],['投資帳戶','var(--a3)','定期定額，讓錢替你工作']];
+function calc(){
+  const inc=num($('inc')),exp=num($('exp')),pct=+$('pct').value;
+  $('po').textContent=pct+'%';
+  const save=Math.round(inc*pct/100/100)*100;
+  const parts=[Math.round(save*.5/100)*100,Math.round(save*.2/100)*100];parts.push(save-parts[0]-parts[1]);
+  const live=inc-save;
+  const rows=[['生活帳戶','var(--a4)','剩下的才拿來花，花完就停',live],...ACC.map((a,i)=>[...a,parts[i]])];
+  $('stack').innerHTML=inc?rows.map(r=>`<i style="width:${r[3]/inc*100}%;background:${r[1]}"></i>`).join(''):'';
+  $('accs').innerHTML=rows.map(r=>`<div class="acc"><span class="dot" style="background:${r[1]}"></span><b>${r[0]}</b><span class="v" style="color:${r[1]}">${fmt(r[3])}</span><small>${r[2]}</small></div>`).join('');
+  $('y1').textContent=fmt(save*12);$('y3').textContent=fmt(save*36);$('y5').textContent=fmt(save*60);
+  const tgt=exp*6,m=parts[0]?Math.ceil(tgt/parts[0]):0;
+  $('goal').innerHTML=exp&&parts[0]?`預備金目標 <b>${fmt(tgt)}</b> 元，照這樣存大約 <b>${m}</b> 個月就存滿<br>存滿後，預備金那份改轉進投資帳戶`:'';
+}
+document.querySelectorAll('input[type=text]').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'');i.value=d?Number(d).toLocaleString('zh-TW'):'';calc()}));
+$('pct').addEventListener('input',calc);
+const boxes=[...document.querySelectorAll('#todo input')];
+try{const s=JSON.parse(localStorage.getItem('lazyTodo')||'[]');boxes.forEach((b,i)=>b.checked=!!s[i])}catch(e){}
+boxes.forEach(b=>b.addEventListener('change',()=>{try{localStorage.setItem('lazyTodo',JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}}));
+calc();
+</script>
+</body>
+</html>
