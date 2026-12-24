@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>孩子紅包複利試算｜祈祈</title>
+<meta name="description" content="輸入孩子年紀和每年紅包，算出存豬公和讓錢長大的差距，附紅包分配建議和爸媽可以說的 3 句話。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--red:#D98C77;--j1:#E3C27A;--j2:#9CC59A;--j3:#8EB4D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 6px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.box b{display:block;font-size:17px}
+.box small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--gold)}
+input[type=text]{flex:1;width:100%;background:none;border:0;outline:none;font-size:24px;font-weight:700;padding:4px 0;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row .box{margin-top:12px}
+.pct{display:flex;justify-content:space-between;align-items:baseline}
+.pct output{font-size:26px;font-weight:900;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px;margin:6px 0 0}
+h2{font-size:20px;margin:28px 0 4px;text-align:center}
+h2+p{margin:0 0 6px;text-align:center;color:var(--mut);font-size:14px}
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.jar{background:var(--card);border:1px solid var(--line);border-top:4px solid;border-radius:16px;padding:12px 6px;text-align:center}
+.jar b{display:block;font-size:15px}
+.jar .v{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.jar small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.cmp div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
+.cmp small{display:block;color:var(--mut);font-size:13px}
+.cmp b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.chart{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chart svg{display:block;width:100%;height:auto}
+.gap{text-align:center;margin-top:10px;font-size:16px}
+.gap b{color:var(--gold);font-size:22px}
+.say div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.say b{color:var(--gold)}
+.cta{margin-top:20px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.more{display:block;text-align:center;margin-top:16px;color:var(--gold);font-weight:700}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">← 回祈祈首頁</a><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">RED ENVELOPE PLAN</div>
+  <h1>孩子的紅包<br><span>放到長大會變多少？</span></h1>
+  <p>跟孩子一起填，讓他看到時間怎麼幫錢長大</p>
+</section>
+
+<div class="row">
+  <div class="box"><b>孩子現在幾歲</b><div class="in"><input type="text" id="age" inputmode="numeric" value="6" aria-label="孩子現在幾歲"><span>歲</span></div></div>
+  <div class="box"><b>存到幾歲</b><div class="in"><input type="text" id="to" inputmode="numeric" value="18" aria-label="存到幾歲"><span>歲</span></div></div>
+</div>
+<div class="box"><b>每年紅包大約多少</b><small>過年加生日，一年大概收到的總數</small><div class="in"><input type="text" id="amt" inputmode="numeric" value="20,000" aria-label="每年紅包"><span>元</span></div></div>
+<div class="box"><div class="pct"><b>留給未來的比例</b><output id="po">50%</output></div><small>剩下的分給「需要」和「想要」</small><input type="range" id="pct" min="20" max="80" step="10" value="50" aria-label="留給未來的比例"></div>
+
+<h2>今年的紅包這樣分</h2>
+<p>一起打開、一起數，再分成三份</p>
+<div class="jars" id="jars"></div>
+
+<h2>留給未來的那份，長大會變多少？</h2>
+<p>每年存一次，比較存豬公和讓錢長大</p>
+<div class="cmp"><div><small>存豬公</small><b id="a">0</b></div><div><small>假設年化 9.6%</small><b id="b" style="color:var(--gold)">0</b></div></div>
+<div class="chart"><svg id="svg" viewBox="0 0 320 170" role="img" aria-label="存豬公和讓錢長大的累積比較"></svg></div>
+<p class="gap" id="gap"></p>
+
+<h2>爸媽可以這樣說</h2>
+<div class="say">
+  <div><b>「這是你的錢」</b>　你可以決定其中一部分要怎麼用</div>
+  <div><b>「先分需要和想要」</b>　需要的先買，想要的等一週再看</div>
+  <div><b>「存起來的會長大」</b>　每年一起來看這張表，看它變多少</div>
+</div>
+
+<div class="cta">
+  <h3>想幫孩子規劃一筆長大的錢？</h3>
+  <p>教育金、第一桶金怎麼準備，一對一幫你看</p>
+  <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+  <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+</div>
+<a class="more" href="kids-money.html">平常的零用錢怎麼分？看孩子零用錢分配表 →</a>
+<p class="note">所有數字只在你的手機裡計算，不會上傳。報酬率為假設試算，不代表保證，不構成投資建議</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const num=el=>Number(el.value.replace(/[^\d]/g,''))||0;
+const R=0.096;
+function calc(){
+  const age=num($('age')),to=Math.max(num($('to')),age),amt=num($('amt')),pct=+$('pct').value;
+  $('po').textContent=pct+'%';
+  const fut=Math.round(amt*pct/100), rest=amt-fut, need=Math.round(rest/2), want=rest-need;
+  const J=[['需要','var(--j1)','文具、書、生活用品',need],['想要','var(--j2)','玩具、零食，等一週再買',want],['未來','var(--j3)','存進孩子自己的帳戶',fut]];
+  $('jars').innerHTML=J.map(j=>`<div class="jar" style="border-top-color:${j[1]}"><b>${j[0]}</b><span class="v" style="color:${j[1]}">${fmt(j[3])}</span><small>${j[2]}</small></div>`).join('');
+  const n=to-age+1; let A=[],B=[],s=0,g=0;
+  for(let k=0;k<n;k++){s+=fut;g=g*(1+R)+fut;A.push(s);B.push(g)}
+  $('a').textContent=fmt(s);$('b').textContent=fmt(g);
+  $('gap').innerHTML=n>1?`同樣存 ${n} 年，到 ${to} 歲多了 <b>${fmt(g-s)}</b> 元`:'';
+  const W=320,H=170,pl=8,pr=8,pt=26,pb=26,mx=Math.max(g,1);
+  const X=i=>pl+(n>1?i/(n-1):0)*(W-pl-pr),Y=v=>pt+(1-v/mx)*(H-pt-pb);
+  const line=arr=>arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  $('svg').innerHTML=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#3A3631"/>
+  <path d="${line(A)}" fill="none" stroke="#A39D93" stroke-width="3" stroke-linecap="round"/>
+  <path d="${line(B)}" fill="none" stroke="#C8A46A" stroke-width="3" stroke-linecap="round"/>
+  <text x="${pl}" y="${H-8}" fill="#A39D93" font-size="12">${age} 歲</text><text x="${W-pr}" y="${H-8}" fill="#A39D93" font-size="12" text-anchor="end">${to} 歲</text>
+  <text x="${W-pr}" y="${Y(g)-6}" fill="#C8A46A" font-size="12" font-weight="700" text-anchor="end">讓錢長大</text><text x="${W-pr}" y="${Y(s)+16}" fill="#A39D93" font-size="12" text-anchor="end">存豬公</text>`;
+}
+document.querySelectorAll('input[type=text]').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'');i.value=d?Number(d).toLocaleString('zh-TW'):'';calc()}));
+$('pct').addEventListener('input',calc);
+calc();
+</script>
+</body>
+</html>
