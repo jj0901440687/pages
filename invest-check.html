@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投資前 5 題檢查表｜祈祈</title>
+<meta name="description" content="投資之前先檢查 5 題，看你的理財蓋到第幾層，知道下一步該先補哪裡。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--good:#9CC59A;--bad:#E0907C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 6px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.q small{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.1em}
+.q b{display:block;font-size:18px;margin:2px 0 10px}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.yn button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:700;color:var(--mut)}
+.yn button.y.on{border-color:var(--good);color:var(--good)}
+.yn button.n.on{border-color:var(--bad);color:var(--bad)}
+h2{font-size:20px;margin:28px 0 4px;text-align:center}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
+.lv{border-radius:12px;padding:12px 10px;text-align:center;border:2px solid var(--line);background:var(--card);color:var(--mut);transition:all .3s}
+.lv b{display:block;font-size:17px}
+.lv small{font-size:13px}
+.lv.ok{border-color:var(--good);color:var(--ink)}
+.lv.now{border-color:var(--gold);color:var(--ink);background:#2a241b}
+.res{margin-top:14px;text-align:center;padding:18px 16px;border:1px solid var(--gold);border-radius:18px;background:var(--card)}
+.res .t{font-size:26px;font-weight:900;color:var(--gold)}
+.res p{margin:6px 0 0}
+.cta{margin-top:20px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>祈祈｜媽媽的金錢課</span><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">BEFORE YOU INVEST</div>
+  <h1>投資前<br><span>先檢查這 5 題</span></h1>
+  <p>看你的理財蓋到第幾層，知道下一步先補哪裡</p>
+</section>
+<div id="qs"></div>
+
+<h2>你的理財 3 層樓</h2>
+<div class="pyr">
+  <div class="lv" id="l3" style="width:60%"><b>第 3 層　讓錢長大</b><small>投資、配息資產</small></div>
+  <div class="lv" id="l2" style="width:80%"><b>第 2 層　安全墊</b><small>6 個月預備金＋基本保障</small></div>
+  <div class="lv" id="l1" style="width:100%"><b>第 1 層　現金流</b><small>每月固定留下錢、沒有卡債</small></div>
+</div>
+<div class="res" id="res"><div class="t">先回答上面 5 題</div><p>答完就知道你蓋到第幾層</p></div>
+
+<div class="cta">
+  <h3>不知道下一層怎麼蓋？</h3>
+  <p>把結果截圖傳給我，一對一幫你排順序</p>
+  <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+  <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+</div>
+<p class="note">答案只留在你的手機裡，不會上傳。內容為理財觀念參考，不構成投資建議</p>
+</div>
+<script>
+const Q=[[1,'每個月扣掉開銷，都能固定留下一筆錢嗎？'],[1,'信用卡每期都全額繳清，沒有循環利息嗎？'],[2,'有至少 6 個月生活費的預備金嗎？'],[2,'有基本的醫療、意外保障嗎？'],[3,'準備拿去投資的錢，3 年內都用不到嗎？']];
+const A=Array(5).fill(null);
+const $=id=>document.getElementById(id);
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><small>第 ${i+1} 題・第 ${q[0]} 層</small><b>${q[1]}</b><div class="yn" data-i="${i}"><button class="y" aria-pressed="false">是</button><button class="n" aria-pressed="false">還沒</button></div></div>`).join('');
+document.querySelectorAll('.yn').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+g.dataset.i;A[i]=b.classList.contains('y');g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});calc()}));
+function calc(){
+  const done=A.every(v=>v!==null);
+  const pass=l=>Q.every((q,i)=>q[0]!==l||A[i]===true);
+  let lv=0; if(pass(1)){lv=1;if(pass(2)){lv=2;if(pass(3))lv=3}}
+  ['l1','l2','l3'].forEach((id,k)=>{$(id).classList.toggle('ok',done&&k<lv);$(id).classList.toggle('now',done&&k===lv&&lv<3)});
+  if(!done){$('res').innerHTML='<div class="t">還有 '+A.filter(v=>v===null).length+' 題沒回答</div><p>答完就知道你蓋到第幾層</p>';return}
+  const R=[['先蓋第 1 層','先讓每個月都能留下錢，有卡債先還清。現在投資，賺的可能還不夠付利息。'],['第 1 層完成了','下一步是存好 6 個月預備金、補上基本保障。安全墊夠厚，投資才撐得住。'],['第 2 層完成了','安全墊有了，最後確認投資的錢 3 年內用不到，就可以開始讓錢長大。'],['3 層都蓋好了','你可以安心投資了。接下來是選對工具，讓錢穩穩替你工作。']];
+  $('res').innerHTML=`<div class="t">${R[lv][0]}</div><p>${R[lv][1]}</p>`;
+}
+</script>
+</body>
+</html>
