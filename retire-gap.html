@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>退休缺口試算｜祈祈</title>
+<meta name="description" content="輸入退休後每月生活費和政府年金津貼，算出每月缺口、總缺口，以及現在每月要存多少才補得上。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--red:#E0907C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 6px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.box b{display:block;font-size:17px}
+.box small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--gold)}
+input{flex:1;width:100%;background:none;border:0;outline:none;font-size:24px;font-weight:700;padding:4px 0;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row .box{margin-top:12px}
+h2{font-size:20px;margin:28px 0 4px;text-align:center}
+h2+p{margin:0 0 6px;text-align:center;color:var(--mut);font-size:14px}
+.big{text-align:center;padding:20px 16px;border:1px solid var(--red);border-radius:18px;background:var(--card);margin-top:12px}
+.big small{color:var(--mut)}
+.big .v{font-size:44px;font-weight:900;color:var(--red);line-height:1.2;font-variant-numeric:tabular-nums}
+.big p{margin:4px 0 0}
+.bar{display:flex;height:26px;border-radius:13px;overflow:hidden;margin-top:12px;background:#2c2925}
+.bar i{display:block;height:100%}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}
+.grid small{display:block;color:var(--mut);font-size:13px}
+.grid b{font-size:24px;font-variant-numeric:tabular-nums}
+.cta{margin-top:20px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>祈祈｜媽媽的金錢課</span><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">RETIREMENT GAP</div>
+  <h1>政府給的夠不夠？<br><span>算算你的退休缺口</span></h1>
+  <p>填 4 個數字，看每月差多少、現在要存多少</p>
+</section>
+
+<div class="box"><b>退休後每月生活費</b><small>吃住、醫療、交通，抓一個實際的數字</small><div class="in"><input id="exp" inputmode="numeric" value="30,000" aria-label="退休後每月生活費"><span>元</span></div></div>
+<div class="box"><b>每月領得到的年金和津貼</b><small>勞保年金、國民年金、老農津貼等加起來</small><div class="in"><input id="inc" inputmode="numeric" value="15,000" aria-label="每月年金和津貼"><span>元</span></div></div>
+<div class="row">
+  <div class="box"><b>退休後要過幾年</b><div class="in"><input id="yrs" inputmode="numeric" value="20" aria-label="退休後年數"><span>年</span></div></div>
+  <div class="box"><b>離退休還有幾年</b><div class="in"><input id="left" inputmode="numeric" value="20" aria-label="離退休年數"><span>年</span></div></div>
+</div>
+
+<h2>你的退休缺口</h2>
+<p>政府給的是底線，不夠的要自己準備</p>
+<div class="big"><small>每月還差</small><div class="v" id="gap">0</div><p id="tot"></p></div>
+<div class="bar" id="bar"></div>
+<div class="legend"><span>■ 年金津貼</span><span id="lg"></span></div>
+
+<h2>現在開始，每月要存多少？</h2>
+<p>在退休那天存到總缺口</p>
+<div class="grid"><div><small>只存不投資</small><b id="s0"></b></div><div><small>假設年化 9.6%</small><b id="s1" style="color:var(--gold)"></b></div></div>
+
+<div class="cta">
+  <h3>想把缺口補成穩定的現金流？</h3>
+  <p>把結果截圖傳給我，一對一幫你看怎麼準備</p>
+  <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+  <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+</div>
+<p class="note">所有數字只在你的手機裡計算，不會上傳。未計入通膨，報酬率為假設試算，不構成投資建議</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const num=el=>Number(el.value.replace(/[^\d]/g,''))||0;
+function calc(){
+  const exp=num($('exp')),inc=num($('inc')),yrs=num($('yrs')),left=num($('left'));
+  const gap=Math.max(0,exp-inc), tot=gap*12*yrs, n=left*12, r=0.096/12;
+  $('gap').textContent=fmt(gap)+' 元';
+  $('tot').textContent=gap?`退休 ${yrs} 年，總共要自己準備約 ${fmt(tot)} 元`:'年金津貼已經夠付生活費了';
+  const p=exp?Math.min(100,inc/exp*100):0;
+  $('bar').innerHTML=`<i style="width:${p}%;background:var(--gold)"></i><i style="width:${100-p}%;background:var(--red)"></i>`;
+  $('lg').innerHTML=`<span style="color:var(--red)">■</span> 缺口 ${(100-p).toFixed(0)}%`;
+  $('s0').textContent=n?fmt(tot/n):'—';
+  $('s1').textContent=n?fmt(tot*r/(Math.pow(1+r,n)-1)):'—';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'');i.value=d?Number(d).toLocaleString('zh-TW'):'';calc()}));
+calc();
+</script>
+</body>
+</html>
