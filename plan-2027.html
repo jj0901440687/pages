@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 存錢計畫表｜祈祈</title>
+<meta name="description" content="寫下 2027 年的存錢目標，自動算出每月要存多少，附 12 個月打勾進度表。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--good:#9CC59A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 6px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.box b{display:block;font-size:17px}
+.box small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--gold)}
+input{flex:1;width:100%;background:none;border:0;outline:none;font-size:24px;font-weight:700;padding:4px 0;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.row .box{margin-top:12px}
+h2{font-size:20px;margin:28px 0 4px;text-align:center}
+h2+p{margin:0 0 6px;text-align:center;color:var(--mut);font-size:14px}
+.big{text-align:center;padding:20px 16px;border:1px solid var(--gold);border-radius:18px;background:var(--card);margin-top:12px}
+.big small{color:var(--mut)}
+.big .v{font-size:44px;font-weight:900;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
+.big p{margin:4px 0 0}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.months button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.months button small{font-size:12px;font-weight:500}
+.months button.done{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.prog{height:14px;border-radius:7px;background:#2c2925;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--good);transition:width .4s}
+.pt{text-align:center;margin-top:8px}
+.pt b{color:var(--gold)}
+.tips div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.tips b{color:var(--gold)}
+.cta{margin-top:20px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>祈祈｜媽媽的金錢課</span><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">MY 2027 MONEY PLAN</div>
+  <h1>2027 存錢計畫表<br><span>今年，讓錢真的留下來</span></h1>
+  <p>寫下目標，每個月存完就打勾</p>
+</section>
+
+<div class="row">
+  <div class="box"><b>今年想存錢做什麼</b><div class="in"><input id="goal" value="預備金" aria-label="存錢目標"></div></div>
+  <div class="box"><b>目標金額</b><div class="in"><input id="amt" inputmode="numeric" value="120,000" aria-label="目標金額"><span>元</span></div></div>
+</div>
+<div class="box"><b>已經存了多少</b><small>沒有就填 0</small><div class="in"><input id="have" inputmode="numeric" value="0" aria-label="已經存了多少"><span>元</span></div></div>
+
+<div class="big"><small id="gl"></small><div class="v" id="per"></div><p id="pd"></p></div>
+
+<h2>12 個月打勾表</h2>
+<p>每個月存完就點一下，看進度一格一格往前</p>
+<div class="months" id="mo"></div>
+<div class="prog"><i id="bar"></i></div>
+<p class="pt" id="pt"></p>
+
+<h2>讓計畫撐一整年的 3 個小技巧</h2>
+<div class="tips">
+  <div><b>發薪日自動轉</b>　薪水一入帳就先轉走，不要等月底剩多少</div>
+  <div><b>多出來的先存</b>　加薪、年終、獎金，先存一半再說</div>
+  <div><b>斷一個月不要放棄</b>　下個月補上就好，一年存到才是重點</div>
+</div>
+
+<div class="cta">
+  <h3>想讓存下來的錢開始長大？</h3>
+  <p>把你的計畫截圖傳給我，一對一幫你看下一步</p>
+  <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+  <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+</div>
+<p class="note">資料只存在這支手機裡，不會上傳</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const num=el=>Number(el.value.replace(/[^\d]/g,''))||0;
+const KEY='plan2027'; let done=Array(12).fill(false);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');['goal','amt','have'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});if(s.done)done=s.done}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({goal:$('goal').value,amt:$('amt').value,have:$('have').value,done}))}catch(e){}}
+function calc(){
+  const goal=$('goal').value.trim()||'存錢目標',amt=num($('amt')),have=num($('have'));
+  const per=Math.max(0,Math.ceil((amt-have)/12/100)*100);
+  $('gl').textContent='為了「'+goal+'」，每個月要存';
+  $('per').textContent=fmt(per)+' 元';
+  $('pd').textContent='一週大約 '+fmt(per*12/52)+' 元，一天大約 '+fmt(per*12/365)+' 元';
+  $('mo').innerHTML=done.map((d,i)=>`<button class="${d?'done':''}" data-i="${i}" aria-pressed="${d}">${i+1} 月<small>${d?'存好了':fmt(per)}</small></button>`).join('');
+  const n=done.filter(Boolean).length, saved=Math.min(amt,have+n*per), p=amt?saved/amt*100:0;
+  $('bar').style.width=p+'%';
+  $('pt').innerHTML=`已經存了 <b>${fmt(saved)}</b> 元，完成 <b>${p.toFixed(0)}%</b>`;
+  save();
+}
+$('mo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;done[+b.dataset.i]=!done[+b.dataset.i];calc()});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{if(i.id!=='goal'){const d=i.value.replace(/[^\d]/g,'');i.value=d?Number(d).toLocaleString('zh-TW'):''}calc()}));
+calc();
+</script>
+</body>
+</html>
