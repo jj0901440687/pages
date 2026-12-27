@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40 歲財務盤點表｜祈祈</title>
+<meta name="description" content="勾 5 個項目看你的財務準備到哪，再算出現在開始和晚 5 年開始，每月要存多少才夠退休。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--card:#1F1D1A;--line:#3A3631;--ink:#F3EEE4;--mut:#A39D93;--gold:#C8A46A;--good:#9CC59A;--red:#E0907C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}
+.hero{text-align:center;padding:26px 0 6px}
+.kick{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.3;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--mut)}
+h2{font-size:20px;margin:28px 0 4px;text-align:center}
+h2+p{margin:0 0 6px;text-align:center;color:var(--mut);font-size:14px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-top:12px}
+.list label{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.list label:first-child{border-top:0}
+.list input{width:24px;height:24px;accent-color:var(--gold);flex:none;margin-top:2px}
+.list b{display:block;font-size:17px}.list small{color:var(--mut);font-size:13px}
+.score{text-align:center;padding:18px 16px;border:1px solid var(--gold);border-radius:18px;background:var(--card);margin-top:12px}
+.score .t{font-size:26px;font-weight:900;color:var(--gold)}
+.score p{margin:4px 0 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.box b{display:block;font-size:17px}
+.in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--gold)}
+.in input{flex:1;width:100%;background:none;border:0;outline:none;font-size:24px;font-weight:700;padding:4px 0;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row .box{margin-top:12px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.cmp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
+.cmp small{display:block;color:var(--mut);font-size:13px}
+.cmp b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.gap{text-align:center;margin-top:10px}
+.gap b{color:var(--red)}
+.cta{margin-top:20px;background:var(--gold);color:var(--bg);border-radius:18px;padding:18px 16px;text-align:center}
+.cta h3{margin:0;font-size:20px}
+.cta p{margin:4px 0 12px;font-size:14px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:900;margin-top:8px}
+.cta .a1{background:var(--bg);color:var(--gold)}.cta .a2{border:2px solid var(--bg)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>祈祈｜媽媽的金錢課</span><b>@chi.131419</b></header>
+<section class="hero">
+  <div class="kick">40 CHECKUP</div>
+  <h1>40 歲財務盤點表<br><span>你站在分水嶺的哪一邊？</span></h1>
+  <p>勾完 5 項，再算出現在開始要存多少</p>
+</section>
+
+<h2>先勾勾看，你做到幾項</h2>
+<div class="list" id="list">
+  <label><input type="checkbox"><span><b>每月固定存下收入 2 成</b><small>薪水一進來就先存，不是月底剩多少存多少</small></span></label>
+  <label><input type="checkbox"><span><b>有 6 個月生活費的預備金</b><small>突然沒收入，也撐得住半年</small></span></label>
+  <label><input type="checkbox"><span><b>醫療和失能保障夠用</b><small>生病不會拖垮全家的現金流</small></span></label>
+  <label><input type="checkbox"><span><b>算過自己的退休缺口</b><small>知道退休後每月還差多少</small></span></label>
+  <label><input type="checkbox"><span><b>有一份會自己長大的收入</b><small>配息、租金這種不用工作也會進來的錢</small></span></label>
+</div>
+<div class="score" id="score"></div>
+
+<h2>現在開始 vs 晚幾年開始</h2>
+<p>60 歲想存到的退休金，每月要存多少</p>
+<div class="row">
+  <div class="box"><b>你現在幾歲</b><div class="in"><input id="age" inputmode="numeric" value="40" aria-label="現在年齡"><span>歲</span></div></div>
+  <div class="box"><b>60 歲想存到</b><div class="in"><input id="tgt" inputmode="numeric" value="5,000,000" aria-label="目標金額"><span>元</span></div></div>
+</div>
+<div class="cmp"><div><small id="l0"></small><b id="m0" style="color:var(--good)"></b></div><div><small id="l1"></small><b id="m1" style="color:var(--gold)"></b></div><div><small id="l2"></small><b id="m2" style="color:var(--red)"></b></div></div>
+<p class="gap" id="gap"></p>
+
+<div class="cta">
+  <h3>想讓存下的錢變多？</h3>
+  <p>把你的盤點結果截圖傳給我，一對一幫你規劃</p>
+  <a class="a1" href="https://lin.ee/s9BQXMtN" target="_blank" rel="noopener">加官方 LINE 免費諮詢</a>
+  <a class="a2" href="https://www.instagram.com/chi.131419/" target="_blank" rel="noopener">追蹤 IG @chi.131419</a>
+</div>
+<p class="note">所有資料只在你的手機裡，不會上傳。以假設年化 9.6% 試算、未計通膨，不構成投資建議</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const num=el=>Number(el.value.replace(/[^\d]/g,''))||0;
+const r=0.096/12;
+const need=(T,yrs)=>yrs>0?T*r/(Math.pow(1+r,yrs*12)-1):NaN;
+function score(){
+  const n=[...document.querySelectorAll('#list input')].filter(x=>x.checked).length;
+  const R=n>=5?['5 項全部做到','你已經站在分水嶺好的那一邊，接下來是讓錢穩穩長大。']:n>=3?[n+' 項，在路上了','補上剩下的，你的 60 歲會輕鬆很多。']:[n+' 項，現在就是轉折點','先從每月固定存錢和預備金開始，越早開始越輕鬆。'];
+  $('score').innerHTML=`<div class="t">${R[0]}</div><p>${R[1]}</p>`;
+}
+function calc(){
+  const a=num($('age')),T=num($('tgt'));
+  [0,5,10].forEach((d,i)=>{const y=60-a-d;$('l'+i).textContent=(a+d)+' 歲開始';$('m'+i).textContent=y>0?fmt(need(T,y)):'來不及'});
+  const m0=need(T,60-a),m2=need(T,60-a-10);
+  $('gap').innerHTML=m0>0&&m2>0?`晚 10 年開始，每月要多存 <b>${fmt(m2-m0)}</b> 元，是現在的 <b>${(m2/m0).toFixed(1)}</b> 倍`:'';
+}
+document.querySelectorAll('#list input').forEach(x=>x.addEventListener('change',score));
+document.querySelectorAll('.in input').forEach(i=>i.addEventListener('input',()=>{const d=i.value.replace(/[^\d]/g,'');i.value=d?Number(d).toLocaleString('zh-TW'):'';calc()}));
+score();calc();
+</script>
+</body>
+</html>
